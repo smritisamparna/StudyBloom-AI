@@ -178,4 +178,4 @@ GROQ_API_KEY = "gsk_..."
 
 ## 📄 License
 
-No license has been chosen yet — all rights reserved by the author until one is declared.
+All rights reserved — no license is granted at present. Contact the author for any use beyond personal study.
