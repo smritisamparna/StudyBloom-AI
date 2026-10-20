@@ -1,0 +1,1 @@
+"""Package marker so tests can import shared fixtures (e.g. SAMPLE_TEXT)."""

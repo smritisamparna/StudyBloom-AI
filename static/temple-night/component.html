@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>StudyBloom AI</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap');
+
+  :root {
+    --ink: #0E0F16;
+    --moon: #CFC5EA;
+    --lavender: #9C8FD4;
+    --text: #EDEBF4;
+    --text-2: #A8A4BC;
+    --font-serif: 'Fraunces', Georgia, serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --ease: cubic-bezier(.2, .7, .3, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { height: 100%; overflow: hidden; }
+
+  body {
+    position: relative;
+    background:
+      radial-gradient(1200px 700px at 70% 20%, #1A1D2E 0%, rgba(26,29,46,0) 60%),
+      linear-gradient(180deg, #0D0F18 0%, #12141F 55%, #0B0C13 100%);
+    font-family: var(--font-sans);
+    color: var(--text);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Scene                                                               */
+  /* ------------------------------------------------------------------ */
+  .temple-night-scene {
+    position: absolute; inset: 0;
+    opacity: 0; transition: opacity 1.4s ease;
+  }
+  .temple-night-scene[data-state="ready"] { opacity: 1; }
+  .temple-night-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  /* Cinematic readability veil — dark on the left where the copy sits. */
+  .veil {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(100deg, rgba(10,11,18,.82) 0%, rgba(10,11,18,.55) 34%, rgba(10,11,18,.08) 62%, rgba(10,11,18,0) 100%),
+      linear-gradient(180deg, rgba(10,11,18,.35) 0%, rgba(10,11,18,0) 22%, rgba(10,11,18,0) 72%, rgba(10,11,18,.6) 100%);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Loading shimmer                                                     */
+  /* ------------------------------------------------------------------ */
+  .loader {
+    position: absolute; left: 50%; bottom: 11%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: .6rem;
+    font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--text-2); opacity: 1; transition: opacity .6s ease;
+  }
+  .loader.hidden { opacity: 0; pointer-events: none; }
+  .loader .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--lavender); animation: pulse 1.3s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: .25; transform: scale(.85);} 50% { opacity: 1; transform: scale(1);} }
+
+  /* ------------------------------------------------------------------ */
+  /* Welcome copy                                                        */
+  /* ------------------------------------------------------------------ */
+  .wrap {
+    position: relative; height: 100%;
+    display: flex; align-items: center;
+    padding: clamp(1.5rem, 6vw, 6.5rem);
+  }
+  .content { max-width: 620px; }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: .55rem;
+    font-size: .68rem; font-weight: 600; letter-spacing: .22em;
+    text-transform: uppercase; color: var(--moon);
+    margin-bottom: 1.4rem;
+  }
+  .eyebrow::before {
+    content: ""; width: 26px; height: 1px; background: var(--lavender); opacity: .8;
+  }
+
+  h1 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: clamp(2.6rem, 6.5vw, 4.4rem);
+    line-height: 1.04;
+    letter-spacing: -.015em;
+    color: #F5F3FA;
+    text-shadow: 0 2px 30px rgba(0,0,0,.55);
+  }
+
+  .tagline {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.02rem, 2.2vw, 1.3rem);
+    color: var(--moon);
+    margin-top: 1.05rem;
+    line-height: 1.5;
+  }
+
+  .supporting {
+    font-size: .98rem;
+    line-height: 1.7;
+    color: var(--text-2);
+    margin-top: 1.15rem;
+    max-width: 46ch;
+  }
+
+  .actions { display: flex; gap: .8rem; margin-top: 2.3rem; flex-wrap: wrap; }
+
+  button {
+    font-family: var(--font-sans);
+    font-size: .92rem; font-weight: 600;
+    padding: .78rem 1.7rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform .16s var(--ease), box-shadow .16s var(--ease),
+                background .16s var(--ease), border-color .16s var(--ease);
+  }
+  button:focus-visible { outline: 2px solid var(--lavender); outline-offset: 3px; }
+  button:disabled { opacity: .7; cursor: wait; transform: none !important; }
+
+  .btn-primary {
+    border: 1px solid rgba(207,197,234,.35);
+    color: #14121F;
+    background: linear-gradient(180deg, #DCD4F2 0%, #B7A9E2 100%);
+    box-shadow: 0 8px 28px rgba(156,143,212,.28), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 34px rgba(156,143,212,.4), inset 0 1px 0 rgba(255,255,255,.35); }
+
+  .btn-ghost {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(237,235,244,.24);
+    color: var(--text);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,.09); border-color: rgba(237,235,244,.42); transform: translateY(-1px); }
+
+  .credit {
+    position: absolute; right: 1.2rem; bottom: .9rem;
+    font-size: .66rem; letter-spacing: .06em; color: rgba(168,164,188,.55);
+    text-decoration: none;
+  }
+  .credit:hover { color: rgba(168,164,188,.9); }
+
+  /* Entrance */
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  .rise { animation: rise .8s var(--ease) both; }
+  .d1 { animation-delay: .15s; } .d2 { animation-delay: .3s; } .d3 { animation-delay: .45s; } .d4 { animation-delay: .6s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important; animation-delay: 0s !important;
+      transition-duration: .01ms !important;
+    }
+  }
+  @media (max-width: 640px) {
+    .wrap { align-items: flex-end; padding-bottom: 4.5rem; }
+    .veil {
+      background:
+        linear-gradient(180deg, rgba(10,11,18,.15) 0%, rgba(10,11,18,.25) 40%, rgba(10,11,18,.88) 100%);
+    }
+    .actions button { flex: 1 1 auto; }
+  }
+</style>
+</head>
+<body>
+  <div class="temple-night-scene" id="scene" data-state="loading">
+    <canvas class="temple-night-canvas" id="canvas"
+            aria-label="Interactive mountain temple world after dark"></canvas>
+  </div>
+  <div class="veil"></div>
+
+  <div class="loader" id="loader"><span class="dot"></span>Preparing your study space</div>
+
+  <div class="wrap">
+    <div class="content">
+      <div class="eyebrow rise d1">AI Study Workspace</div>
+      <h1 class="rise d2">StudyBloom AI</h1>
+      <p class="tagline rise d2">Your personal space to learn, understand, and grow.</p>
+      <p class="supporting rise d3">
+        Turn your notes into understanding, one study session at a time.
+      </p>
+      <div class="actions rise d4">
+        <button class="btn-primary" id="enter">Enter StudyBloom</button>
+        <button class="btn-ghost" id="explore">Explore your study tools</button>
+      </div>
+    </div>
+  </div>
+
+  <a class="credit" href="https://threeui.com/three-js/temple-night" target="_blank" rel="noopener">
+    Scene: ThreeUI “Temple Night” (MIT)
+  </a>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+
+<script>
+  /* ---- Streamlit component protocol (URL-based component) ------------- */
+  const STREAMLIT_MSG_TARGET = "*";
+  function post(msg) {
+    window.parent.postMessage({ isStreamlitMessage: true, ...msg }, STREAMLIT_MSG_TARGET);
+  }
+  function viewportHeight() {
+    // Same-origin parent viewport (the parent CSS pins this iframe to the
+    // viewport anyway); iframe-local innerHeight would measure the iframe.
+    try {
+      const h = window.parent && window.parent.document.documentElement.clientHeight;
+      if (h && h > 100) return h;
+    } catch (err) { /* fall through */ }
+    return window.innerHeight;
+  }
+  function sendHeight() {
+    post({ type: "streamlit:setFrameHeight", height: Math.max(480, viewportHeight()) });
+  }
+  post({ type: "streamlit:componentReady", apiVersion: 1 });
+  window.addEventListener("message", (event) => {
+    if (event.data && event.data.type === "streamlit:render") { /* no dynamic args */ }
+  });
+  window.addEventListener("resize", sendHeight);
+  sendHeight();
+
+  function choose(value, button) {
+    document.querySelectorAll("button").forEach((b) => (b.disabled = true));
+    button.textContent = value === "enter" ? "Entering…" : "Opening study tools…";
+    post({ type: "streamlit:setComponentValue", value });
+  }
+  document.getElementById("enter").addEventListener("click", (e) => choose("enter", e.currentTarget));
+  document.getElementById("explore").addEventListener("click", (e) => choose("explore", e.currentTarget));
+</script>
+
+<script type="module">
+  /* ---- Temple Night lifecycle, adapted from the official wrapper ------ */
+  import { createTempleNightRenderer } from "./templeNightRenderer.js";
+
+  const host = document.getElementById("scene");
+  const canvas = document.getElementById("canvas");
+  const loader = document.getElementById("loader");
+
+  let renderer = null;
+  try {
+    renderer = createTempleNightRenderer(canvas);
+  } catch (error) {
+    console.error("Temple Night renderer unavailable.", error);
+    host.dataset.state = "unavailable";
+    loader.classList.add("hidden");
+    // Content stays fully usable over the cinematic gradient fallback.
+  }
+
+  if (renderer) {
+    let frame = 0, visible = true, rendered = false;
+
+    const schedule = () => {
+      if (visible && !document.hidden && !frame) frame = requestAnimationFrame(render);
+    };
+    const render = (time) => {
+      frame = 0;
+      renderer.render(time);
+      if (!rendered) {
+        rendered = true;
+        host.dataset.state = "ready";
+        loader.classList.add("hidden");
+      }
+      if (!renderer.reducedMotion) schedule();
+    };
+    const resize = () => { renderer.resize(); schedule(); };
+    const setPointer = (event) => {
+      const b = canvas.getBoundingClientRect();
+      const x = ((event.clientX - b.left) / Math.max(1, b.width)) * 2 - 1;
+      const y = 1 - ((event.clientY - b.top) / Math.max(1, b.height)) * 2;
+      renderer.setPointer(x, y, true);
+      schedule();
+    };
+    const clearPointer = () => { renderer.setPointer(0, 0, false); schedule(); };
+    const onVisibility = () => {
+      if (document.hidden && frame) { cancelAnimationFrame(frame); frame = 0; } else { schedule(); }
+    };
+
+    new ResizeObserver(resize).observe(host);
+    canvas.addEventListener("pointermove", setPointer, { passive: true });
+    canvas.addEventListener("pointerenter", setPointer, { passive: true });
+    canvas.addEventListener("pointerleave", clearPointer, { passive: true });
+    window.addEventListener("blur", clearPointer);
+    document.addEventListener("visibilitychange", onVisibility);
+    resize();
+  }
+</script>
+</body>
+</html>

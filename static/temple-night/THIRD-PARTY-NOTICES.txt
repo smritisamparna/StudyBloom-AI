@@ -1,0 +1,50 @@
+Third-party notices for static/temple-night/
+=============================================
+
+This directory contains the ThreeUI "Temple Night" Three.js scene, integrated
+as the StudyBloom AI welcome screen.
+
+1. Temple Night scene renderer
+   File:    templeNightRenderer.js (verbatim, unmodified)
+   Source:  https://threeui.com/three-js/temple-night
+            Source bundle: https://threeui.com/source-code/temple-night.json
+            Source revision: 4399487d2fb42bce39c7b032fbbb50d230bf4f0b
+   SHA-256: 9da1d88d83877141f61476d97055abe89aa3c4c008e9c098af5a4b552bed15b2
+            (byte-identical to the file in the MIT repository below)
+   License: MIT — Copyright (c) 2026 Meng To
+            https://github.com/MengTo/threeui (LICENSE)
+
+   The React wrapper component (TempleNightScene.tsx, SHA-256
+   3974d55c0bebd92bc3bb3a3a32c0fd60e01ef0a60da8d310e5265018269b4d0a) was used
+   only as the reference for the renderer lifecycle in component.html; no
+   wrapper code is shipped here, and StudyBloom AI runs on Streamlit, not
+   React.
+
+2. three.js r149 (module build)
+   File:    vendor/three.module.js
+   Source:  https://unpkg.com/three@0.149.0/build/three.module.js
+   License: MIT — Copyright (c) 2010-2023 Three.js Authors
+            (license header preserved at the top of the file)
+
+3. component.html
+   Original StudyBloom AI code (MIT, same license as this project).
+
+MIT License (applicable to items 1 and 3)
+-----------------------------------------
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

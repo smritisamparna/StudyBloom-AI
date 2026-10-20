@@ -1,0 +1,33 @@
+# StudyBloom AI — Streamlit configuration
+# Loaded automatically from the project root: `streamlit run app.py`
+
+[server]
+# 500 MB per file (Streamlit enforces this server-side for every upload).
+maxUploadSize = 500
+# Serve ./static/ at /app/static/ (Temple Night welcome-screen assets).
+enableStaticServing = true
+# Headless-friendly defaults; CLI flags still override at runtime.
+headless = true
+
+[client]
+# The app ships a single custom grouped sidebar (utils/helpers.render_sidebar).
+# This hides Streamlit's default pages-directory nav so navigation appears
+# exactly once. st.page_link elements are unaffected.
+showSidebarNavigation = false
+toolbarMode = "minimal"
+showErrorDetails = "line"
+
+[theme]
+# Midnight "Temple Night" base — matches utils/theme.py (warm ivory is
+# available via the in-app theme toggle).
+base = "dark"
+primaryColor = "#9C8FD4"
+backgroundColor = "#0D0E15"
+secondaryBackgroundColor = "#181A29"
+textColor = "#ECEAF4"
+borderColor = "#2A2C42"
+baseRadius = "10px"
+font = "sans-serif"
+
+[browser]
+gatherUsageStats = false
